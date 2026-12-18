@@ -529,16 +529,120 @@ elif page == "EPF vs NPS":
 
 # ---------------- CALCULATOR PAGE ----------------
 
+
 elif page == "Retirement Calculator":
 
     st.title("🧮 Retirement Savings Calculator")
 
-    st.write(
-        "Explore illustrative retirement savings estimates "
-        "using your own assumptions."
+    st.subheader("Estimate your future retirement savings")
+
+    st.write("""
+    Enter your details to see how regular monthly savings
+    may grow over time. This is an educational estimate,
+    not a guaranteed return.
+    """)
+
+    st.divider()
+
+    st.header("Enter Your Details")
+
+    current_age = st.number_input(
+        "Your current age",
+        min_value=18,
+        max_value=65,
+        value=25,
+        step=1
     )
 
-    st.info("The calculator will be developed and tested in a later stage.")
+    retirement_age = st.number_input(
+        "Your expected retirement age",
+        min_value=19,
+        max_value=75,
+        value=60,
+        step=1
+    )
+
+    monthly_saving = st.number_input(
+        "Monthly savings (₹)",
+        min_value=0,
+        max_value=10000000,
+        value=5000,
+        step=500
+    )
+
+    annual_return = st.number_input(
+        "Expected annual return (%)",
+        min_value=0.0,
+        max_value=20.0,
+        value=8.0,
+        step=0.5
+    )
+
+    if retirement_age <= current_age:
+
+        st.error(
+            "Retirement age must be greater than your current age."
+        )
+
+    else:
+
+        years = retirement_age - current_age
+        months = years * 12
+
+        monthly_rate = annual_return / 100 / 12
+
+        total_invested = monthly_saving * months
+
+        if monthly_rate == 0:
+            future_value = total_invested
+
+        else:
+            future_value = (
+                monthly_saving
+                * ((1 + monthly_rate) ** months - 1)
+                / monthly_rate
+            )
+
+        estimated_growth = future_value - total_invested
+
+        st.divider()
+
+        st.header("Your Retirement Estimate")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric(
+                "Total Amount Invested",
+                f"₹{total_invested:,.0f}"
+            )
+
+        with col2:
+            st.metric(
+                "Estimated Investment Growth",
+                f"₹{estimated_growth:,.0f}"
+            )
+
+        st.success(
+            f"Estimated retirement savings: ₹{future_value:,.0f}"
+        )
+
+        st.write(
+            f"Your money could grow over approximately {years} years."
+        )
+
+    st.warning(
+        "This calculator uses an assumed monthly return and "
+        "regular end-of-month contributions. Actual returns may "
+        "vary. Taxes, inflation, fees and changes in contributions "
+        "are not included."
+    )
+
+    st.caption(
+        "Educational estimate only. This is not a guaranteed "
+        "retirement benefit or personalised investment advice."
+    )
+
 
 # ---------------- AI ASSISTANT PAGE ----------------
 
