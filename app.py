@@ -261,8 +261,138 @@ elif page == "Understanding EPF":
 
 elif page == "Understanding NPS":
 
+
+elif page == "Understanding NPS":
+
     st.title("📈 Understanding NPS")
-# ---------------- COMPARISON PAGE ----------------
+    st.subheader("Learn how the National Pension System works")
+
+    st.write("""
+    The National Pension System (NPS) is a defined-contribution
+    retirement savings system regulated by the Pension Fund
+    Regulatory and Development Authority (PFRDA).
+
+    Subscribers contribute money to their pension accounts.
+    Their contributions are invested in financial markets, and
+    returns depend on investment performance.
+    """)
+
+    st.divider()
+
+    st.header("1. What is NPS?")
+
+    st.write("""
+    NPS helps individuals save for retirement during their
+    working years. The accumulated amount depends on contributions,
+    investment performance and applicable charges.
+    """)
+
+    st.header("2. Who can join NPS?")
+
+    st.write("""
+    NPS offers different models, including Government,
+    Corporate and All Citizen models. Eligibility depends
+    on the applicable scheme rules.
+    """)
+
+    st.header("3. Types of NPS accounts")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### 🏦 Tier I Account")
+        st.write("""
+        - Main retirement account.
+        - Withdrawals are subject to applicable rules.
+        - Certain tax benefits may be available.
+        """)
+
+    with col2:
+        st.markdown("### 💳 Tier II Account")
+        st.write("""
+        - Optional investment account.
+        - Generally requires an active Tier I account.
+        - Offers more flexible withdrawals.
+        - Tax treatment differs from Tier I.
+        """)
+
+    st.info(
+        "Account eligibility, tax benefits and withdrawal "
+        "conditions depend on applicable NPS rules."
+    )
+
+    st.header("4. How does NPS investment work?")
+
+    st.write("""
+    Contributions are invested through a selected pension
+    fund and investment pattern.
+
+    Investments may include:
+    - Equity
+    - Corporate debt
+    - Government securities
+    """)
+
+    st.warning(
+        "NPS returns are market-linked. They are not guaranteed, "
+        "and investment values can rise or fall."
+    )
+
+    st.header("5. What happens at retirement?")
+
+    st.write("""
+    At retirement or exit, subscribers receive benefits
+    according to the applicable NPS withdrawal rules.
+
+    Depending on the subscriber category and exit conditions,
+    part of the accumulated pension wealth may be used to
+    purchase an annuity that can provide regular income.
+    """)
+
+    st.header("6. Important NPS terms")
+
+    with st.expander("What is PFRDA?"):
+        st.write("""
+        PFRDA means Pension Fund Regulatory and Development
+        Authority. It regulates and supervises NPS.
+        """)
+
+    with st.expander("What is PRAN?"):
+        st.write("""
+        PRAN means Permanent Retirement Account Number.
+        It is the unique identification number associated
+        with an NPS subscriber's account.
+        """)
+
+    with st.expander("What is an annuity?"):
+        st.write("""
+        An annuity is a financial product that can provide
+        regular income according to its terms.
+        """)
+
+    with st.expander("Are NPS returns guaranteed?"):
+        st.write("""
+        No. NPS investments are market-linked and returns
+        are not guaranteed.
+        """)
+
+    st.header("7. Official NPS resources")
+
+    st.link_button(
+        "Visit PFRDA Official Website",
+        "https://www.pfrda.org.in/"
+    )
+
+    st.success(
+        "Understand account types, investment choices, risks "
+        "and withdrawal rules before making decisions."
+    )
+
+    st.caption(
+        "Source: Pension Fund Regulatory and Development Authority "
+        "(PFRDA), Government of India. Educational information only."
+    )
+
 
 elif page == "EPF vs NPS":
 
