@@ -331,15 +331,12 @@ elif page == "Understanding NPS":
     - Government securities
     """)
 
-   st.warning(
+    st.warning(
         "NPS returns are market-linked. They are not guaranteed, "
         "and investment values can rise or fall."
     )
 
 
-# ---------------- COMPARISON PAGE ----------------
-
-elif page == "Understanding NPS":
 
     st.header("5. What happens at retirement?")
 
