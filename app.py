@@ -262,14 +262,6 @@ elif page == "Understanding EPF":
 elif page == "Understanding NPS":
 
     st.title("📈 Understanding NPS")
-
-    st.write(
-        "Explore the National Pension System and understand "
-        "how it works as a retirement savings framework."
-    )
-
-    st.info("NPS learning content will be developed in our next stage.")
-
 # ---------------- COMPARISON PAGE ----------------
 
 elif page == "EPF vs NPS":
