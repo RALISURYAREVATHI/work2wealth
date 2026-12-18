@@ -94,40 +94,42 @@ if page == "Home":
         unsafe_allow_html=True
     )
 
+
     col1, col2, col3 = st.columns(3)
 
-   with col1:
-    st.markdown("### 🏦 EPF")
-    st.write("Understand the Employees' Provident Fund.")
-    st.button(
-        "Explore EPF",
-        use_container_width=True,
-        on_click=lambda: st.session_state.update(
-            {"page": "Understanding EPF"}
+    with col1:
+        st.markdown("### 🏦 EPF")
+        st.write("Understand the Employees' Provident Fund.")
+        st.button(
+            "Explore EPF",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update(
+                {"page": "Understanding EPF"}
+            )
         )
-    )
 
     with col2:
-    st.markdown("### 📈 NPS")
-    st.write("Learn about the National Pension System.")
-    st.button(
-        "Explore NPS",
-        use_container_width=True,
-        on_click=lambda: st.session_state.update(
-            {"page": "Understanding NPS"}
+        st.markdown("### 📈 NPS")
+        st.write("Learn about the National Pension System.")
+        st.button(
+            "Explore NPS",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update(
+                {"page": "Understanding NPS"}
+            )
         )
-    )
 
     with col3:
-    st.markdown("### ⚖️ Compare")
-    st.write("Understand the differences between EPF and NPS.")
-    st.button(
-        "Compare options",
-        use_container_width=True,
-        on_click=lambda: st.session_state.update(
-            {"page": "EPF vs NPS"}
+        st.markdown("### ⚖️ Compare")
+        st.write("Understand the differences between EPF and NPS.")
+        st.button(
+            "Compare options",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update(
+                {"page": "EPF vs NPS"}
+            )
         )
-    )
+
 
     st.divider()
 
