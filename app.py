@@ -394,16 +394,138 @@ elif page == "Understanding NPS":
     )
 
 
+
 elif page == "EPF vs NPS":
 
     st.title("⚖️ EPF vs NPS")
+    st.subheader("Understand the differences before making decisions")
 
-    st.write(
-        "Understand the features and differences between "
-        "these two retirement-related systems."
+    st.write("""
+    EPF and NPS are retirement-related savings systems in India.
+    Both help people prepare financially for their future,
+    but they work differently.
+    """)
+
+    st.divider()
+
+    st.header("EPF vs NPS: Quick Comparison")
+
+    comparison = [
+        {
+            "Feature": "Full form",
+            "EPF": "Employees' Provident Fund",
+            "NPS": "National Pension System"
+        },
+        {
+            "Feature": "Main purpose",
+            "EPF": "Retirement savings for eligible employees",
+            "NPS": "Long-term retirement savings and pension"
+        },
+        {
+            "Feature": "Regulator",
+            "EPF": "EPFO",
+            "NPS": "PFRDA"
+        },
+        {
+            "Feature": "Contributions",
+            "EPF": "Generally employee and employer contributions",
+            "NPS": "Individual and/or employer contributions, depending on the model"
+        },
+        {
+            "Feature": "Investment",
+            "EPF": "Interest is declared by the government",
+            "NPS": "Invested in market-linked assets"
+        },
+        {
+            "Feature": "Investment risk",
+            "EPF": "Interest-bearing savings with applicable scheme protections",
+            "NPS": "Returns can rise or fall with market performance"
+        },
+        {
+            "Feature": "Withdrawals",
+            "EPF": "Subject to EPF scheme rules",
+            "NPS": "Subject to account type and NPS exit rules"
+        },
+        {
+            "Feature": "Retirement benefit",
+            "EPF": "Accumulated EPF balance and applicable pension benefits",
+            "NPS": "Lump sum and annuity or other permitted payout options"
+        },
+        {
+            "Feature": "Who can participate?",
+            "EPF": "Employees covered under applicable EPF rules",
+            "NPS": "Eligible individuals under different NPS models"
+        }
+    ]
+
+    st.table(comparison)
+
+    st.divider()
+
+    st.header("Key Differences Explained")
+
+    with st.expander("1. How does EPF work?"):
+        st.write("""
+        EPF is a retirement savings scheme for eligible employees.
+        Both employee and employer generally contribute.
+        Interest is credited according to applicable EPF rules.
+        """)
+
+    with st.expander("2. How does NPS work?"):
+        st.write("""
+        NPS is a defined-contribution retirement system.
+        Contributions are invested in market-linked assets.
+        The final value depends on contributions, investment
+        performance and applicable charges.
+        """)
+
+    with st.expander("3. Are the returns guaranteed?"):
+        st.write("""
+        EPF earns interest at a rate declared for the relevant
+        financial year.
+
+        NPS returns are market-linked and are not guaranteed.
+        """)
+
+    with st.expander("4. Can money be withdrawn?"):
+        st.write("""
+        EPF withdrawals depend on applicable scheme rules.
+
+        NPS Tier I withdrawals and exits follow PFRDA rules.
+        Tier II accounts generally allow more flexible withdrawals.
+        """)
+
+    st.warning(
+        "EPF and NPS have different rules, risks and benefits. "
+        "Do not choose a retirement product based only on this table."
     )
 
-    st.info("Our comparison table will be added in the next stage.")
+    st.header("Official Resources")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.link_button(
+            "Visit EPFO Website",
+            "https://www.epfindia.gov.in/"
+        )
+
+    with col2:
+        st.link_button(
+            "Visit PFRDA Website",
+            "https://www.pfrda.org.in/"
+        )
+
+    st.caption(
+        "Sources: Employees' Provident Fund Organisation (EPFO) "
+        "and Pension Fund Regulatory and Development Authority (PFRDA)."
+    )
+
+    st.info(
+        "Educational information only. Rules, eligibility, tax "
+        "treatment and withdrawal conditions may change. "
+        "Check official sources before making decisions."
+    )
 
 # ---------------- CALCULATOR PAGE ----------------
 
