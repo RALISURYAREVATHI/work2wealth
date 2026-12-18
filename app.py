@@ -295,7 +295,7 @@ elif page == "Understanding NPS":
 
     st.header("3. Types of NPS accounts")
 
-        col1, col2 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("### 🏦 Tier I Account")
@@ -331,7 +331,7 @@ elif page == "Understanding NPS":
     - Government securities
     """)
 
-      st.warning(
+   st.warning(
         "NPS returns are market-linked. They are not guaranteed, "
         "and investment values can rise or fall."
     )
@@ -339,7 +339,7 @@ elif page == "Understanding NPS":
 
 # ---------------- COMPARISON PAGE ----------------
 
-elif page == "EPF vs NPS":
+elif page == "Understanding NPS":
 
     st.header("5. What happens at retirement?")
 
