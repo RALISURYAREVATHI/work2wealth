@@ -68,9 +68,9 @@ page = st.sidebar.radio(
         "EPF vs NPS",
         "Retirement Calculator",
         "Ask Work2Wealth"
-    ]
+    ],
+    key="page"
 )
-
 st.sidebar.divider()
 st.sidebar.caption("Financial education made simple.")
 
@@ -96,26 +96,38 @@ if page == "Home":
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.markdown("### 🏦 EPF")
-        st.write("Understand the Employees' Provident Fund.")
-        if st.button("Explore EPF", use_container_width=True):
-            st.session_state.page = "Understanding EPF"
-            st.rerun()
+   with col1:
+    st.markdown("### 🏦 EPF")
+    st.write("Understand the Employees' Provident Fund.")
+    st.button(
+        "Explore EPF",
+        use_container_width=True,
+        on_click=lambda: st.session_state.update(
+            {"page": "Understanding EPF"}
+        )
+    )
 
     with col2:
-        st.markdown("### 📈 NPS")
-        st.write("Learn about the National Pension System.")
-        if st.button("Explore NPS", use_container_width=True):
-            st.session_state.page = "Understanding NPS"
-            st.rerun()
+    st.markdown("### 📈 NPS")
+    st.write("Learn about the National Pension System.")
+    st.button(
+        "Explore NPS",
+        use_container_width=True,
+        on_click=lambda: st.session_state.update(
+            {"page": "Understanding NPS"}
+        )
+    )
 
     with col3:
-        st.markdown("### ⚖️ Compare")
-        st.write("Understand the differences between EPF and NPS.")
-        if st.button("Compare options", use_container_width=True):
-            st.session_state.page = "EPF vs NPS"
-            st.rerun()
+    st.markdown("### ⚖️ Compare")
+    st.write("Understand the differences between EPF and NPS.")
+    st.button(
+        "Compare options",
+        use_container_width=True,
+        on_click=lambda: st.session_state.update(
+            {"page": "EPF vs NPS"}
+        )
+    )
 
     st.divider()
 
