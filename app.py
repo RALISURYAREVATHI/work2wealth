@@ -147,16 +147,115 @@ if page == "Home":
 
 # ---------------- EPF PAGE ----------------
 
+
 elif page == "Understanding EPF":
 
     st.title("🏦 Understanding EPF")
+    st.subheader("Your first step towards understanding retirement savings")
 
-    st.write(
-        "Learn about the Employees' Provident Fund, "
-        "its purpose, contributions and important features."
+    st.write("""
+    The Employees' Provident Fund (EPF) is a retirement savings
+    scheme administered by the Employees' Provident Fund
+    Organisation (EPFO), Government of India.
+
+    Both eligible employees and employers contribute towards
+    the fund according to applicable rules.
+    """)
+
+    st.divider()
+
+    st.header("1. What is EPF?")
+
+    st.write("""
+    EPF helps eligible salaried employees build savings during
+    their working years. Contributions accumulate in their
+    provident fund account, and interest is credited according
+    to the applicable notified rate.
+    """)
+
+    st.header("2. How does EPF work?")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### 👨‍💼 Employee contribution")
+        st.write("""
+        The standard employee contribution is generally
+        12% of eligible wages.
+        """)
+
+    with col2:
+        st.markdown("### 🏢 Employer contribution")
+        st.write("""
+        The employer generally contributes 12% of eligible
+        wages. A portion is allocated to EPS (Employees'
+        Pension Scheme), subject to applicable rules.
+        """)
+
+    st.info(
+        "The contribution rate and allocation can vary for "
+        "certain establishments and employees. Actual payroll "
+        "contributions depend on applicable EPFO rules."
     )
 
-    st.info("EPF learning content will be developed in our next stage.")
+    st.header("3. Important EPF terms")
+
+    with st.expander("What is EPFO?"):
+        st.write("""
+        EPFO stands for Employees' Provident Fund Organisation.
+        It administers the provident fund, pension and insurance
+        schemes under its responsibility.
+        """)
+
+    with st.expander("What is UAN?"):
+        st.write("""
+        UAN means Universal Account Number. It is a unique
+        identification number that helps members manage their
+        provident fund accounts across eligible employment changes.
+        """)
+
+    with st.expander("What is EPS?"):
+        st.write("""
+        EPS means Employees' Pension Scheme. It provides
+        pension-related benefits to eligible members under
+        applicable conditions.
+        """)
+
+    with st.expander("What is EPF interest?"):
+        st.write("""
+        EPF interest is credited according to the rate notified
+        by the Government for the relevant financial year.
+        Rates can change, so check official announcements.
+        """)
+
+    st.header("4. How can you check your EPF balance?")
+
+    st.write("""
+    Members can access their EPF passbook through the official
+    EPFO member passbook portal using their credentials.
+    """)
+
+    st.link_button(
+        "Open EPFO Member Passbook",
+        "https://passbook.epfindia.gov.in/"
+    )
+
+    st.link_button(
+        "Visit Official EPFO Website",
+        "https://www.epfindia.gov.in/"
+    )
+
+    st.header("5. Remember")
+
+    st.success("""
+    Understand your contributions, keep your UAN details safe,
+    review your passbook and check official EPFO updates.
+    """)
+
+    st.caption(
+        "Source: Employees' Provident Fund Organisation (EPFO), "
+        "Government of India. Educational information only."
+    )
 
 # ---------------- NPS PAGE ----------------
 
