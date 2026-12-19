@@ -644,6 +644,7 @@ elif page == "Retirement Calculator":
     )
 
 
+
 # ---------------- AI ASSISTANT PAGE ----------------
 
 elif page == "Ask Work2Wealth":
@@ -651,11 +652,95 @@ elif page == "Ask Work2Wealth":
     st.title("🤖 Ask Work2Wealth")
 
     st.write(
-        "Have questions about EPF or NPS? "
-        "Our educational assistant will help explain the basics."
+        "Your AI-powered financial education assistant. "
+        "Ask questions about EPF, NPS and retirement planning."
     )
 
-    st.info("AI assistant integration will be added after the core website.")
+    st.info(
+        "Learn about financial concepts through simple explanations."
+    )
+
+    api_key = st.secrets.get("GEMINI_API_KEY", "")
+
+    if not api_key:
+        st.warning("Gemini API key is not configured.")
+
+    else:
+        try:
+            from google import genai
+
+            client = genai.Client(api_key=api_key)
+
+            if "ww_chat_history" not in st.session_state:
+                st.session_state.ww_chat_history = []
+
+            # Display previous conversation
+            for message in st.session_state.ww_chat_history:
+                with st.chat_message(message["role"]):
+                    st.markdown(message["content"])
+
+            # Ask a new question
+            user_question = st.chat_input(
+                "Ask anything about EPF or NPS..."
+            )
+
+            if user_question:
+
+                st.session_state.ww_chat_history.append({
+                    "role": "user",
+                    "content": user_question
+                })
+
+                with st.chat_message("user"):
+                    st.markdown(user_question)
+
+                conversation = "\n".join(
+                    f"{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}"
+                    for m in st.session_state.ww_chat_history
+                )
+
+                instructions = """
+                You are Work2Wealth, a friendly financial education assistant.
+
+                Explain EPF, NPS, retirement planning and basic financial
+                concepts in simple English.
+
+                Use examples when helpful.
+                Never guarantee investment returns.
+                Do not provide personalised investment, tax or legal advice.
+                Encourage users to consult qualified professionals for
+                individual financial decisions.
+
+                Conversation:
+                """
+
+                with st.chat_message("assistant"):
+                    with st.spinner("Work2Wealth AI is thinking..."):
+
+                        response = client.models.generate_content(
+                            model="gemini-3.8-flash",
+                            contents=instructions + conversation
+                        )
+
+                        answer = response.text or (
+                            "Sorry, I could not generate a response."
+                        )
+
+                        st.markdown(answer)
+
+                st.session_state.ww_chat_history.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+
+        except Exception as e:
+            st.error(
+                "Unable to connect to Gemini right now. "
+                "Please try again."
+            )
+
+# ---------------- FOOTER ----------------
+
 
 # ---------------- FOOTER ----------------
 
