@@ -732,15 +732,10 @@ elif page == "Ask Work2Wealth":
                     "role": "assistant",
                     "content": answer
                 })
-
         except Exception as e:
             st.error(
-                "Unable to connect to Gemini right now. "
-                "Please try again."
+                f"Gemini Error: {type(e).__name__}: {e}"
             )
-
-# ---------------- FOOTER ----------------
-
 
 # ---------------- FOOTER ----------------
 
