@@ -421,6 +421,43 @@ elif page == "Understanding NPS":
         "https://www.pfrda.org.in/"
     )
 
+    st.header("8. More things every NPS subscriber should know")
+
+    with st.expander("1. What are Active Choice and Auto Choice?"):
+        st.write("""
+        NPS offers different investment approaches.
+
+        Active Choice allows subscribers to choose how their
+        contributions are allocated among permitted asset classes,
+        subject to applicable limits.
+
+        Auto Choice uses a life-cycle-based approach to adjust
+        asset allocation according to the subscriber's age
+        and selected option.
+        """)
+
+    with st.expander("2. What is a Pension Fund Manager?"):
+        st.write("""
+        A Pension Fund Manager is an entity registered with
+        PFRDA to manage pension fund investments.
+
+        NPS subscribers can select from eligible pension fund
+        managers according to applicable NPS guidelines.
+
+        Investment performance and charges may differ.
+        """)
+
+    with st.expander("3. Why is NPS nomination important?"):
+        st.write("""
+        Nomination helps identify the person or persons who
+        may receive eligible NPS benefits if the subscriber
+        passes away.
+
+        Subscribers should keep nomination details updated
+        through the authorised NPS service provider.
+        """)
+
+
     st.success(
         "Understand account types, investment choices, risks "
         "and withdrawal rules before making decisions."
