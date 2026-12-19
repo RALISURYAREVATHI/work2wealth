@@ -737,7 +737,7 @@ elif page == "Ask Work2Wealth":
                                 "Content-Type": "application/json"
                             },
                             json=payload,
-                            timeout=60
+                            timeout=120
                         )
 
                         api_response.raise_for_status()
