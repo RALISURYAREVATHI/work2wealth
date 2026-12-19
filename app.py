@@ -667,9 +667,9 @@ elif page == "Ask Work2Wealth":
 
     else:
         try:
-            from google import genai
+            from google.genai import Client
 
-            client = genai.Client(api_key=api_key)
+            client = Client(api_key=api_key)
 
             if "ww_chat_history" not in st.session_state:
                 st.session_state.ww_chat_history = []
