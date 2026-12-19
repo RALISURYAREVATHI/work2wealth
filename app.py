@@ -245,8 +245,45 @@ elif page == "Understanding EPF":
         "Visit Official EPFO Website",
         "https://www.epfindia.gov.in/"
     )
+    
+    st.header("5. Additional things every EPF member should know")
 
-    st.header("5. Remember")
+    with st.expander("1. How does EPF withdrawal work?"):
+        st.write("""
+        EPF members may withdraw their accumulated savings
+        under eligible conditions.
+
+        Withdrawal may be permitted for certain purposes,
+        including retirement, unemployment and specified
+        financial needs, subject to EPFO rules.
+
+        The amount and eligibility depend on the reason
+        for withdrawal and applicable conditions.
+        """)
+
+    with st.expander("2. What happens when you change jobs?"):
+        st.write("""
+        When an employee changes jobs, their existing EPF
+        balance can generally be transferred to the new
+        employer-linked PF account.
+
+        Keeping your UAN active and completing the required
+        transfer process helps maintain continuity of your
+        EPF savings and eligible service history.
+        """)
+
+    with st.expander("3. Why is EPF nomination important?"):
+        st.write("""
+        Nomination helps identify the eligible nominee who
+        may receive EPF-related benefits in the event of
+        the member's death, subject to applicable rules.
+
+        Members should review and update their nomination
+        details through the official EPFO member portal.
+        """)
+
+
+    st.header("6. Remember")
 
     st.success("""
     Understand your contributions, keep your UAN details safe,
