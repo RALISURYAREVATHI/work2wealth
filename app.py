@@ -696,39 +696,36 @@ elif page == "Ask Work2Wealth":
                 conversation = "\n".join(
                     f"{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}"
                     for m in st.session_state.ww_chat_history
-                     instructions = """
-                You are Work2Wealth, a professional and friendly
-                financial education assistant for India.
 
-                YOUR MAIN TOPICS:
-                - Employees' Provident Fund (EPF)
-                - National Pension System (NPS)
-                - Retirement planning
-                - Savings and budgeting
-                - Compound interest
-                - Inflation
-                - Basic personal finance education
+               
+                )
 
-                ANSWERING RULES:
-                1. Explain concepts in simple English.
-                2. Use practical Indian examples and rupees.
-                3. Organise answers with headings and bullet points.
-                4. Explain technical terms in beginner-friendly language.
-                5. Never invent financial figures, interest rates or rules.
-                6. If information may have changed, clearly say it needs
-                   verification from official sources.
-                7. Never guarantee investment returns.
-                8. Never provide personalised investment, tax or legal advice.
-                9. Encourage users to consult qualified professionals
-                   for individual financial decisions.
+                instructions = """
+                You are Work2Wealth, a friendly financial education assistant for India.
 
-                TOPIC LIMIT:
+                Explain EPF, NPS, retirement planning, savings,
+                budgeting, compound interest and inflation.
+
+                Use simple English and practical Indian examples.
+                Never invent financial figures or guarantee returns.
+                Do not provide personalised investment, tax or legal advice.
+                If information may have changed, recommend checking official sources.
+
                 If a question is unrelated to finance, politely explain
-                that you specialise in financial education and invite
-                the user to ask an EPF, NPS, savings or retirement question.
+                that you specialise in financial education.
 
-                Be helpful, accurate, respectful and encouraging.
+                Be helpful, accurate and respectful.
                 """
+
+                with st.chat_message("assistant"):
+                    with st.spinner("Work2Wealth AI is thinking..."):
+
+                        api_url = (
+                            "https://generativelanguage.googleapis.com/v1beta/"
+                            "models/gemini-3.8-flash:generateContent"
+                        )
+
+                        payload = {
                             "contents": [
                                 {
                                     "parts": [
@@ -749,12 +746,12 @@ elif page == "Ask Work2Wealth":
                         )
 
                         api_response.raise_for_status()
-
                         data = api_response.json()
 
                         answer = data["candidates"][0]["content"]["parts"][0]["text"]
 
                         st.markdown(answer)
+
                 st.session_state.ww_chat_history.append({
                     "role": "assistant",
                     "content": answer
@@ -776,3 +773,4 @@ st.caption(
     "Educational information only. This platform does not provide "
     "personalised financial, investment or tax advice."
 )
+
