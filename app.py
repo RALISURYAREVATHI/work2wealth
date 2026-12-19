@@ -710,17 +710,16 @@ elif page == "Ask Work2Wealth":
                 Encourage users to consult qualified professionals for
                 individual financial decisions.
 
-                Conversation:
+                                Conversation:
                 """
 
-                           with st.chat_message("assistant"):
+                with st.chat_message("assistant"):
                     with st.spinner("Work2Wealth AI is thinking..."):
 
                         api_url = (
                             "https://generativelanguage.googleapis.com/v1beta/"
                             "models/gemini-3.8-flash:generateContent"
                         )
-
                         payload = {
                             "contents": [
                                 {
