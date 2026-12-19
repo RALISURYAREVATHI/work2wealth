@@ -1,5 +1,6 @@
 
 import streamlit as st
+import importlib.metadata
 
 # ---------------- PAGE CONFIGURATION ----------------
 
@@ -667,6 +668,8 @@ elif page == "Ask Work2Wealth":
 
     else:
         try:
+            st.write("Gemini SDK version:", importlib.metadata.version("google-genai"))
+
             from google.genai import Client
 
             client = Client(api_key=api_key)
