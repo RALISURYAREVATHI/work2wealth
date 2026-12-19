@@ -668,11 +668,7 @@ elif page == "Ask Work2Wealth":
 
     else:
         try:
-            st.write("Gemini SDK version:", importlib.metadata.version("google-genai"))
-
-            from google.genai import Client
-
-            client = Client(api_key=api_key)
+            import requests
 
             if "ww_chat_history" not in st.session_state:
                 st.session_state.ww_chat_history = []
@@ -717,20 +713,41 @@ elif page == "Ask Work2Wealth":
                 Conversation:
                 """
 
-                with st.chat_message("assistant"):
+                           with st.chat_message("assistant"):
                     with st.spinner("Work2Wealth AI is thinking..."):
 
-                        response = client.models.generate_content(
-                            model="gemini-3.8-flash",
-                            contents=instructions + conversation
+                        api_url = (
+                            "https://generativelanguage.googleapis.com/v1beta/"
+                            "models/gemini-3.8-flash:generateContent"
                         )
 
-                        answer = response.text or (
-                            "Sorry, I could not generate a response."
+                        payload = {
+                            "contents": [
+                                {
+                                    "parts": [
+                                        {"text": instructions + conversation}
+                                    ]
+                                }
+                            ]
+                        }
+
+                        api_response = requests.post(
+                            api_url,
+                            headers={
+                                "x-goog-api-key": api_key,
+                                "Content-Type": "application/json"
+                            },
+                            json=payload,
+                            timeout=60
                         )
+
+                        api_response.raise_for_status()
+
+                        data = api_response.json()
+
+                        answer = data["candidates"][0]["content"]["parts"][0]["text"]
 
                         st.markdown(answer)
-
                 st.session_state.ww_chat_history.append({
                     "role": "assistant",
                     "content": answer
