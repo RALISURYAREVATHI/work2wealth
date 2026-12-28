@@ -346,7 +346,7 @@ elif page == "Help Me Decide":
             "Not sure"
         ]
     )
-       job_change = st.radio(
+job_change = st.radio(
         "7. Are you planning to leave or change your job soon?",
         [
             "No",
