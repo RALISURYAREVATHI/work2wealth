@@ -346,8 +346,69 @@ elif page == "Help Me Decide":
             "Not sure"
         ]
     )
-
+       job_change = st.radio(
+        "7. Are you planning to leave or change your job soon?",
+        [
+            "No",
+            "Yes",
+            "Not sure"
+        ]
+    )
     if st.button("Show My Guidance", use_container_width=True):
+
+        st.subheader("5. Understand early withdrawals")
+
+        st.write(
+            "**EPF:** Eligible members may make partial withdrawals "
+            "for specified needs such as illness, education, marriage "
+            "and housing. Full settlement has separate conditions."
+        )
+
+        st.write(
+            "**NPS:** Tier I is a retirement-focused account. "
+            "Partial withdrawals and early exit are allowed only "
+            "under specified conditions. Early exit may require "
+            "a large part of the balance to be used for an annuity."
+        )
+
+        st.warning(
+            "If you may need this money soon, do not assume you can "
+            "withdraw all of it whenever you want. Check the latest "
+            "rules before contributing or withdrawing."
+        )
+
+        st.caption(
+            "Rules differ by scheme, employment category and "
+            "membership. Check the official sources below."
+        )
+
+        st.markdown(
+            "[EPFO withdrawal information](https://www.epfindia.gov.in/) "
+            "| [PFRDA NPS exit rules](https://www.pfrda.org.in/en/exit-nps)"
+        )
+   
+        st.subheader("6. What happens if you change your job?")
+
+        if job_change == "Yes":
+            st.write(
+                "When you join another eligible employer, you can "
+                "usually transfer your existing EPF balance to your "
+                "new employer's EPF account using your UAN. "
+                "Avoid withdrawing your savings without first "
+                "understanding the tax and withdrawal consequences."
+            )
+        elif job_change == "No":
+            st.write(
+                "Continue checking your EPF passbook and keep your "
+                "UAN details updated. Your EPF savings can continue "
+                "supporting your retirement planning."
+            )
+        else:
+            st.write(
+                "If you change jobs in the future, remember that "
+                "transferring your EPF balance is generally an option. "
+                "Check the current EPFO rules before withdrawing."
+            )
 
         st.divider()
         st.header("Your retirement planning guide")
@@ -355,6 +416,29 @@ elif page == "Help Me Decide":
         st.write(f"**Your age:** {age}")
         st.write(f"**Monthly Basic Salary + DA:** ₹{salary:,.0f}")
         st.write(f"**Employment:** {employment}")
+        
+        st.subheader("Your estimated monthly EPF contribution")
+
+        employee_epf = salary * 0.12
+        employer_contribution = salary * 0.12
+
+        st.write(
+            f"**Your contribution (12%):** ₹{employee_epf:,.0f}"
+        )
+
+        st.write(
+            f"**Illustrative employer contribution (12%):** "
+            f"₹{employer_contribution:,.0f}"
+        )
+
+        st.info(
+            "Example only: This assumes the full Basic Salary + DA "
+            "is used as the PF contribution wage. Actual contributions "
+            "may differ due to applicable wage limits, membership "
+            "rules and employer policies. The employer contribution "
+            "may also include an EPS pension portion."
+        )
+
 
         st.subheader("1. Understanding EPF")
 
@@ -387,7 +471,13 @@ elif page == "Help Me Decide":
             "where you are eligible. It is different from EPF and "
             "has market-linked returns, which are not guaranteed."
         )
-
+            st.info(
+            "Can you have both EPF and NPS? Yes. Eligible employees "
+            "can have EPF through their employment and also contribute "
+            "to NPS. They are separate retirement savings schemes. "
+            "Check the applicable tax and withdrawal rules before "
+            "making additional contributions."
+        )
         if employer_nps == "Yes":
             st.write(
                 "Ask your HR department for the employer's NPS "
@@ -405,7 +495,7 @@ elif page == "Help Me Decide":
                 "NPS contributions."
             )
 
-        st.subheader("3. Tax regime considerations")
+                        st.subheader("3. Tax regime considerations")
 
         if tax_regime == "Old tax regime":
             st.write(
@@ -424,6 +514,46 @@ elif page == "Help Me Decide":
                 "Compare both tax regimes using your complete income "
                 "and eligible deductions before deciding."
             )
+
+        st.subheader("3. Tax regime considerations")
+
+        if tax_regime == "Old tax regime":
+            st.write(
+                "Under the old tax regime, eligible employee EPF "
+                "contributions can qualify under Section 80C, "
+                "within the combined deduction limit of ₹1.5 lakh."
+            )
+            st.write(
+                "Eligible personal NPS contributions may also qualify "
+                "under Sections 80CCD(1) and 80CCD(1B), subject to "
+                "their limits and conditions. The additional "
+                "80CCD(1B) limit is up to ₹50,000."
+            )
+
+        elif tax_regime == "New tax regime":
+            st.write(
+                "Under the new tax regime, personal EPF and NPS "
+                "contributions generally do not qualify for the "
+                "usual Section 80C and personal NPS deductions."
+            )
+            st.write(
+                "However, eligible employer contributions to NPS "
+                "may qualify for a tax deduction under Section "
+                "80CCD(2), subject to applicable limits."
+            )
+
+        else:
+            st.write(
+                "Compare both tax regimes using your annual salary, "
+                "eligible deductions and employer NPS contribution. "
+                "The better option depends on your complete tax situation."
+            )
+
+        st.info(
+            "Important: A tax deduction does not automatically mean "
+            "you should invest. Compare your total tax and retirement "
+            "needs before deciding. Tax rules and limits can change."
+        )
 
         st.subheader("4. When will you need the money?")
 
