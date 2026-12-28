@@ -60,6 +60,9 @@ div[data-testid="stMetric"] {
 st.sidebar.title("💼 Work2Wealth")
 st.sidebar.caption("Understand Your Benefits. Build Your Future.")
 
+def set_page(page_name):
+    st.session_state["page"] = page_name
+
 page = st.sidebar.radio(
     "Explore",
     [
@@ -169,31 +172,45 @@ elif page == "Start Here":
     st.markdown("### 1. 🏦 Understand EPF")
     st.write("Learn how you and your employer contribute to your EPF account.")
 
-    if st.button("Learn about EPF", use_container_width=True):
-        st.session_state["page"] = "Understanding EPF"
-        st.rerun()
+  if st.button(
+    "Learn about EPF",
+    use_container_width=True,
+    on_click=set_page,
+    args=("Understanding EPF",)
+):
+    pass
 
     st.markdown("### 2. 📈 Understand NPS")
     st.write("Discover how NPS works and how it differs from EPF.")
 
-    if st.button("Learn about NPS", use_container_width=True):
-        st.session_state["page"] = "Understanding NPS"
-        st.rerun()
-
+   if st.button(
+    "Learn about NPS",
+    use_container_width=True,
+    on_click=set_page,
+    args=("Understanding NPS",)
+):
+    pass
     st.markdown("### 3. 🧾 Understand your payslip")
     st.write("Find out how much is deducted from your salary.")
 
-    if st.button("Read my payslip", use_container_width=True):
-        st.session_state["page"] = "Read My Payslip"
-        st.rerun()
+  if st.button(
+    "Read my payslip",
+    use_container_width=True,
+    on_click=set_page,
+    args=("Read My Payslip",)
+):
+    pass
 
     st.markdown("### 4. 🧮 Explore retirement savings")
     st.write("Estimate how your savings may grow over time.")
 
-    if st.button("Try retirement calculator", use_container_width=True):
-        st.session_state["page"] = "Retirement Calculator"
-        st.rerun()
-
+   if st.button(
+    "Try retirement calculator",
+    use_container_width=True,
+    on_click=set_page,
+    args=("Retirement Calculator",)
+):
+    pass
 # ---------------- READ MY PAYSLIP PAGE ----------------
 
 elif page == "Read My Payslip":
