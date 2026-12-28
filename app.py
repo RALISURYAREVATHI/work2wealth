@@ -64,6 +64,9 @@ page = st.sidebar.radio(
     "Explore",
     [
         "Home",
+        "Start Here",
+        "Read My Payslip",
+        "Help Me Decide",
         "Understanding EPF",
         "Understanding NPS",
         "EPF vs NPS",
@@ -145,6 +148,304 @@ if page == "Home":
         "Learn first. Understand your options. "
         "Make informed financial decisions."
     )
+
+# ---------------- START HERE PAGE ----------------
+
+elif page == "Start Here":
+
+    st.title("🌟 Start Your Financial Journey")
+    st.subheader("New employee? Let's understand your salary and retirement benefits.")
+
+    st.write("""
+    Starting your first job brings many questions.
+    Don't worry! Work2Wealth will help you understand
+    your salary deductions, EPF, NPS and retirement savings.
+    """)
+
+    st.divider()
+
+    st.header("Your learning journey")
+
+    st.markdown("### 1. 🏦 Understand EPF")
+    st.write("Learn how you and your employer contribute to your EPF account.")
+
+    if st.button("Learn about EPF", use_container_width=True):
+        st.session_state["page"] = "Understanding EPF"
+        st.rerun()
+
+    st.markdown("### 2. 📈 Understand NPS")
+    st.write("Discover how NPS works and how it differs from EPF.")
+
+    if st.button("Learn about NPS", use_container_width=True):
+        st.session_state["page"] = "Understanding NPS"
+        st.rerun()
+
+    st.markdown("### 3. 🧾 Understand your payslip")
+    st.write("Find out how much is deducted from your salary.")
+
+    if st.button("Read my payslip", use_container_width=True):
+        st.session_state["page"] = "Read My Payslip"
+        st.rerun()
+
+    st.markdown("### 4. 🧮 Explore retirement savings")
+    st.write("Estimate how your savings may grow over time.")
+
+    if st.button("Try retirement calculator", use_container_width=True):
+        st.session_state["page"] = "Retirement Calculator"
+        st.rerun()
+
+# ---------------- READ MY PAYSLIP PAGE ----------------
+
+elif page == "Read My Payslip":
+
+    st.title("🧾 Read My Payslip")
+    st.write("Understand your monthly EPF contributions in simple numbers.")
+
+    st.info(
+        "Enter your monthly Basic Salary + Dearness Allowance (DA), "
+        "not your full gross salary. This is an estimate using the "
+        "₹25,000 statutory wage ceiling and standard contribution rates."
+    )
+
+    pf_wages = st.number_input(
+        "Monthly Basic Salary + DA (₹)",
+        min_value=0,
+        value=20000,
+        step=1000
+    )
+
+    if pf_wages > 0:
+
+        contribution_wages = min(pf_wages, 25000)
+
+        employee_epf = contribution_wages * 0.12
+        employer_total = contribution_wages * 0.12
+        employer_eps = contribution_wages * 0.0833
+        employer_epf = employer_total - employer_eps
+
+        st.divider()
+        st.subheader("Your estimated monthly contributions")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric("Your EPF deduction", f"₹{employee_epf:,.0f}")
+
+        with col2:
+            st.metric("Employer contribution", f"₹{employer_total:,.0f}")
+
+        st.write("### Employer contribution breakdown")
+
+        st.write(f"**Employer's EPF share:** ₹{employer_epf:,.0f}")
+        st.write(f"**Employer's EPS share:** ₹{employer_eps:,.0f}")
+
+        st.success(
+            f"Estimated monthly amount credited to your EPF account: "
+            f"₹{employee_epf + employer_epf:,.0f}"
+        )
+
+        st.caption(
+            "Illustrative calculation only. Actual payroll contributions "
+            "can differ based on membership, eligibility, employer policy "
+            "and applicable EPFO rules. EPS is a pension contribution, "
+            "not part of your withdrawable EPF balance."
+        )
+
+    else:
+        st.warning("Please enter a salary amount greater than zero.")
+
+# ---------------- HELP ME DECIDE PAGE ----------------
+
+elif page == "Help Me Decide":
+
+    st.title("🤔 Help Me Decide")
+    st.subheader("Understand your EPF and NPS options")
+
+    st.write(
+        "Answer these simple questions to understand which retirement "
+        "benefits may be relevant to your situation."
+    )
+
+    st.info(
+        "This is an educational guide, not personalised investment, "
+        "tax or financial advice."
+    )
+
+    age = st.number_input(
+        "1. What is your age?",
+        min_value=18,
+        max_value=70,
+        value=25,
+        step=1
+    )
+
+    salary = st.number_input(
+        "2. What is your monthly Basic Salary + DA (₹)?",
+        min_value=0,
+        value=25000,
+        step=1000
+    )
+
+    employment = st.selectbox(
+        "3. What type of employment do you have?",
+        [
+            "Private sector employee",
+            "Central government employee",
+            "State government employee",
+            "Self-employed",
+            "Other"
+        ]
+    )
+
+    tax_regime = st.radio(
+        "4. Which income tax regime do you follow?",
+        [
+            "New tax regime",
+            "Old tax regime",
+            "Not sure"
+        ]
+    )
+
+    employer_nps = st.radio(
+        "5. Does your employer contribute to NPS?",
+        [
+            "Yes",
+            "No",
+            "I don't know"
+        ]
+    )
+
+    money_need = st.selectbox(
+        "6. When might you need this money?",
+        [
+            "Mainly after retirement",
+            "Within 5 years",
+            "Within 5–10 years",
+            "Not sure"
+        ]
+    )
+
+    if st.button("Show My Guidance", use_container_width=True):
+
+        st.divider()
+        st.header("Your retirement planning guide")
+
+        st.write(f"**Your age:** {age}")
+        st.write(f"**Monthly Basic Salary + DA:** ₹{salary:,.0f}")
+        st.write(f"**Employment:** {employment}")
+
+        st.subheader("1. Understanding EPF")
+
+        if employment == "Private sector employee":
+            st.write(
+                "If you are an eligible private-sector employee, "
+                "EPF may be part of your employment benefits. "
+                "Check your appointment letter and payslip to understand "
+                "your membership and contributions."
+            )
+        elif employment in [
+            "Central government employee",
+            "State government employee"
+        ]:
+            st.write(
+                "Government employees may be covered by different "
+                "retirement schemes depending on their service and "
+                "appointment conditions. Check your service rules."
+            )
+        else:
+            st.write(
+                "Your EPF eligibility depends on your employment "
+                "arrangement and applicable membership rules."
+            )
+
+        st.subheader("2. Understanding NPS")
+
+        st.write(
+            "NPS can be an additional retirement savings option "
+            "where you are eligible. It is different from EPF and "
+            "has market-linked returns, which are not guaranteed."
+        )
+
+        if employer_nps == "Yes":
+            st.write(
+                "Ask your HR department for the employer's NPS "
+                "contribution percentage and the applicable tax treatment."
+            )
+        elif employer_nps == "No":
+            st.write(
+                "You can learn about individual NPS contributions "
+                "and their withdrawal conditions before considering "
+                "whether they suit your needs."
+            )
+        else:
+            st.write(
+                "Ask HR whether your organisation offers employer "
+                "NPS contributions."
+            )
+
+        st.subheader("3. Tax regime considerations")
+
+        if tax_regime == "Old tax regime":
+            st.write(
+                "Some eligible retirement contributions may qualify "
+                "for deductions under the old tax regime. Check the "
+                "specific conditions and limits."
+            )
+        elif tax_regime == "New tax regime":
+            st.write(
+                "The new tax regime has different deduction rules. "
+                "Employer NPS contributions may receive tax treatment "
+                "subject to applicable conditions and limits."
+            )
+        else:
+            st.write(
+                "Compare both tax regimes using your complete income "
+                "and eligible deductions before deciding."
+            )
+
+        st.subheader("4. When will you need the money?")
+
+        if money_need == "Mainly after retirement":
+            st.write(
+                "You can explore long-term retirement options, "
+                "but understand the withdrawal and exit rules first."
+            )
+        elif money_need == "Within 5 years":
+            st.warning(
+                "Be careful with money that you may need soon. "
+                "EPF and NPS have withdrawal conditions and may not "
+                "be suitable for every short-term financial need."
+            )
+        elif money_need == "Within 5–10 years":
+            st.write(
+                "Consider your expected financial needs and the "
+                "withdrawal restrictions of each retirement scheme."
+            )
+        else:
+            st.write(
+                "First identify your emergency savings and future "
+                "financial needs before evaluating long-term options."
+            )
+
+        st.divider()
+
+        st.success(
+            "Remember: For many eligible private-sector employees, "
+            "EPF is linked to their employment, while NPS may be "
+            "an additional option. They are not necessarily "
+            "either-or choices."
+        )
+
+        st.caption(
+            "Verify current rules with EPFO, PFRDA and the Income Tax "
+            "Department. Your employer's HR/payroll team can clarify "
+            "your specific employment benefits."
+        )
+
+        st.markdown(
+            "[Official EPFO website](https://www.epfindia.gov.in/) "
+            "| [Official PFRDA website](https://www.pfrda.org.in/)"
+        )
 
 # ---------------- EPF PAGE ----------------
 
@@ -602,24 +903,27 @@ elif page == "EPF vs NPS":
         "Check official sources before making decisions."
     )
 
-# ---------------- CALCULATOR PAGE ----------------
 
+# ---------------- CALCULATOR PAGE ----------------
 
 elif page == "Retirement Calculator":
 
     st.title("🧮 Retirement Savings Calculator")
+    st.subheader("Plan and understand your future retirement savings")
 
-    st.subheader("Estimate your future retirement savings")
+    st.write(
+        "Estimate how your EPF contributions and existing savings "
+        "may grow until retirement."
+    )
 
-    st.write("""
-    Enter your details to see how regular monthly savings
-    may grow over time. This is an educational estimate,
-    not a guaranteed return.
-    """)
+    st.info(
+        "Enter your monthly employer EPF share from your payslip. "
+        "Do not enter the employer's EPS pension share here."
+    )
 
     st.divider()
 
-    st.header("Enter Your Details")
+    st.header("1. Your Details")
 
     current_age = st.number_input(
         "Your current age",
@@ -637,87 +941,220 @@ elif page == "Retirement Calculator":
         step=1
     )
 
-    monthly_saving = st.number_input(
-        "Monthly savings (₹)",
+    monthly_salary = st.number_input(
+        "Monthly Basic Salary + DA (₹)",
         min_value=0,
-        max_value=10000000,
-        value=5000,
-        step=500
+        value=25000,
+        step=1000
     )
 
-    annual_return = st.number_input(
-        "Expected annual return (%)",
+    existing_balance = st.number_input(
+        "Your current EPF balance (₹)",
+        min_value=0,
+        value=0,
+        step=5000
+    )
+
+    employer_contribution = st.number_input(
+        "Monthly employer EPF contribution (₹)",
+        min_value=0,
+        value=917,
+        step=100
+    )
+
+    salary_increment = st.number_input(
+        "Expected yearly salary increment (%)",
         min_value=0.0,
-        max_value=20.0,
-        value=8.0,
+        max_value=30.0,
+        value=5.0,
+        step=0.5
+    )
+
+    st.divider()
+
+    st.header("2. Growth Assumptions")
+
+    annual_return = st.number_input(
+        "Assumed annual EPF interest rate (%)",
+        min_value=0.0,
+        max_value=15.0,
+        value=8.25,
+        step=0.25
+    )
+
+    inflation = st.number_input(
+        "Assumed yearly inflation (%)",
+        min_value=0.0,
+        max_value=15.0,
+        value=6.0,
         step=0.5
     )
 
     if retirement_age <= current_age:
 
-        st.error(
-            "Retirement age must be greater than your current age."
-        )
+        st.error("Retirement age must be greater than your current age.")
+
+    elif monthly_salary <= 0:
+
+        st.error("Please enter a monthly salary greater than zero.")
 
     else:
 
         years = retirement_age - current_age
-        months = years * 12
+        monthly_rate = (annual_return / 100) / 12
 
-        monthly_rate = annual_return / 100 / 12
+        employee_contribution = monthly_salary * 0.12
 
-        total_invested = monthly_saving * months
-
-        if monthly_rate == 0:
-            future_value = total_invested
-
-        else:
-            future_value = (
-                monthly_saving
-                * ((1 + monthly_rate) ** months - 1)
-                / monthly_rate
-            )
-
-        estimated_growth = future_value - total_invested
-
-        st.divider()
-
-        st.header("Your Retirement Estimate")
+        st.write("### Estimated monthly contributions")
 
         col1, col2 = st.columns(2)
 
         with col1:
             st.metric(
-                "Total Amount Invested",
-                f"₹{total_invested:,.0f}"
+                "Your estimated EPF contribution",
+                f"₹{employee_contribution:,.0f}"
             )
 
         with col2:
             st.metric(
-                "Estimated Investment Growth",
-                f"₹{estimated_growth:,.0f}"
+                "Employer EPF contribution",
+                f"₹{employer_contribution:,.0f}"
             )
 
-        st.success(
-            f"Estimated retirement savings: ₹{future_value:,.0f}"
+        st.caption(
+            "Employee contribution is estimated at 12% of the salary "
+            "entered. Actual contributions depend on EPFO rules and "
+            "your payroll arrangement."
+        )
+
+        # Calculate balance month by month
+
+        balance = float(existing_balance)
+        current_salary = float(monthly_salary)
+        current_employer = float(employer_contribution)
+
+        yearly_data = []
+
+        yearly_data.append({
+            "Year": 0,
+            "Estimated Balance": balance
+        })
+
+        for year in range(1, years + 1):
+
+            if year > 1:
+                current_salary *= (1 + salary_increment / 100)
+                current_employer *= (1 + salary_increment / 100)
+
+            monthly_employee = current_salary * 0.12
+            monthly_total = monthly_employee + current_employer
+
+            for month in range(12):
+
+                balance = balance * (1 + monthly_rate) + monthly_total
+
+            yearly_data.append({
+                "Year": year,
+                "Estimated Balance": balance
+            })
+
+        total_contributions = (
+            sum(
+                (monthly_salary * 0.12 * (1 + salary_increment / 100) ** y)
+                * 12
+                for y in range(years)
+            )
+            + sum(
+                (employer_contribution * (1 + salary_increment / 100) ** y)
+                * 12
+                for y in range(years)
+            )
+        )
+
+        total_invested = existing_balance + total_contributions
+        estimated_growth = balance - total_invested
+
+        inflation_adjusted = balance / (
+            (1 + inflation / 100) ** years
+        )
+
+        def indian_format(number):
+
+            number = str(round(number))
+            if len(number) <= 3:
+                return number
+
+            last_three = number[-3:]
+            remaining = number[:-3]
+
+            parts = []
+
+            while len(remaining) > 2:
+                parts.insert(0, remaining[-2:])
+                remaining = remaining[:-2]
+
+            if remaining:
+                parts.insert(0, remaining)
+
+            return ",".join(parts + [last_three])
+
+        st.divider()
+
+        st.header("3. Your Retirement Estimate")
+
+        st.metric(
+            "Estimated Retirement Amount",
+            f"₹{indian_format(balance)}"
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric(
+                "Total Contributions + Existing Balance",
+                f"₹{indian_format(total_invested)}"
+            )
+
+        with col2:
+            st.metric(
+                "Estimated Growth",
+                f"₹{indian_format(estimated_growth)}"
+            )
+
+        st.subheader("What could this amount be worth today?")
+
+        st.metric(
+            "Inflation-adjusted value",
+            f"₹{indian_format(inflation_adjusted)}"
         )
 
         st.write(
-            f"Your money could grow over approximately {years} years."
+            f"Your savings are projected over {years} years, "
+            "using the assumptions you entered."
+        )
+
+        st.divider()
+
+        st.subheader("4. Your Savings Growth Chart")
+
+        chart_data = pd.DataFrame(yearly_data)
+
+        st.line_chart(
+            chart_data,
+            x="Year",
+            y="Estimated Balance"
         )
 
     st.warning(
-        "This calculator uses an assumed monthly return and "
-        "regular end-of-month contributions. Actual returns may "
-        "vary. Taxes, inflation, fees and changes in contributions "
-        "are not included."
+        "This is an educational projection, not a guaranteed EPF "
+        "balance. Interest rates, salary, contributions and rules "
+        "may change. Inflation-adjusted value is an estimate."
     )
 
     st.caption(
-        "Educational estimate only. This is not a guaranteed "
-        "retirement benefit or personalised investment advice."
+        "Actual EPF interest is declared by the government. "
+        "This calculator does not include taxes or EPS pension benefits."
     )
-
 
 
 # ---------------- AI ASSISTANT PAGE ----------------
@@ -727,37 +1164,101 @@ elif page == "Ask Work2Wealth":
     st.title("🤖 Ask Work2Wealth")
 
     st.write(
-        "Your AI-powered financial education assistant. "
-        "Ask questions about EPF, NPS and retirement planning."
+        "Your friendly AI assistant for EPF, NPS and retirement planning."
     )
 
     st.info(
-        "Learn about financial concepts through simple explanations."
+        "Ask questions in simple English or Telugu. "
+        "Work2Wealth helps you understand financial concepts."
     )
 
     api_key = st.secrets.get("GEMINI_API_KEY", "")
 
     if not api_key:
-        st.warning("Gemini API key is not configured.")
+
+        st.warning(
+            "AI assistance is temporarily unavailable. "
+            "Please check the Gemini API configuration."
+        )
 
     else:
-        try:
-            import requests
 
-            if "ww_chat_history" not in st.session_state:
-                st.session_state.ww_chat_history = []
+        import requests
 
-            # Display previous conversation
-            for message in st.session_state.ww_chat_history:
-                with st.chat_message(message["role"]):
-                    st.markdown(message["content"])
+        if "ww_chat_history" not in st.session_state:
+            st.session_state.ww_chat_history = []
 
-            # Ask a new question
-            user_question = st.chat_input(
-                "Ask anything about EPF or NPS..."
+        if "ww_question_count" not in st.session_state:
+            st.session_state.ww_question_count = 0
+
+        MAX_QUESTIONS = 20
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            language = st.selectbox(
+                "Choose response language",
+                ["English", "Telugu"]
             )
 
-            if user_question:
+        with col2:
+            if st.button("🗑️ Clear Chat", use_container_width=True):
+                st.session_state.ww_chat_history = []
+                st.rerun()
+
+        st.caption(
+            f"Questions used: {st.session_state.ww_question_count}"
+            f" / {MAX_QUESTIONS} per browser session"
+        )
+
+        st.divider()
+
+        st.subheader("Try asking Work2Wealth")
+
+        sample_questions = [
+            "Is EPF compulsory for private employees?",
+            "What is the difference between EPF and NPS?",
+            "How much does my employer contribute to EPF?"
+        ]
+
+        sample_cols = st.columns(3)
+
+        selected_question = None
+
+        for i, question in enumerate(sample_questions):
+            with sample_cols[i]:
+                if st.button(
+                    question,
+                    key=f"ww_sample_{i}",
+                    use_container_width=True
+                ):
+                    selected_question = question
+
+        # Display previous conversation
+
+        for message in st.session_state.ww_chat_history:
+            with st.chat_message(message["role"]):
+                st.markdown(message["content"])
+
+        user_question = st.chat_input(
+            "Ask your EPF or NPS question..."
+        )
+
+        if selected_question:
+            user_question = selected_question
+
+        if user_question:
+
+            if st.session_state.ww_question_count >= MAX_QUESTIONS:
+
+                st.warning(
+                    "You have reached the 20-question session limit. "
+                    "You can continue in a new browser session."
+                )
+
+            else:
+
+                st.session_state.ww_question_count += 1
 
                 st.session_state.ww_chat_history.append({
                     "role": "user",
@@ -768,72 +1269,139 @@ elif page == "Ask Work2Wealth":
                     st.markdown(user_question)
 
                 conversation = "\n".join(
-                    f"{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}"
+                    f"{'User' if m['role'] == 'user' else 'Assistant'}: "
+                    f"{m['content']}"
                     for m in st.session_state.ww_chat_history
-
-               
                 )
 
-                instructions = """
-                You are Work2Wealth, a friendly financial education assistant for India.
+                if language == "Telugu":
+                    language_instruction = (
+                        "Respond in simple, natural Telugu. "
+                        "Keep important financial terms in English "
+                        "where useful."
+                    )
+                else:
+                    language_instruction = (
+                        "Respond in simple, beginner-friendly English."
+                    )
 
-                Explain EPF, NPS, retirement planning, savings,
-                budgeting, compound interest and inflation.
+                instructions = f"""
+                You are Work2Wealth, a friendly financial education
+                assistant for people in India.
 
-                Use simple English and practical Indian examples.
+                {language_instruction}
+
+                Explain EPF, NPS, retirement planning, salary deductions,
+                savings, budgeting, compound interest and inflation.
+
+                Use practical Indian examples and rupees.
+
+                Explain whether EPF is generally linked to eligible
+                private-sector employment and whether NPS may be an
+                additional option.
+
                 Never invent financial figures or guarantee returns.
                 Do not provide personalised investment, tax or legal advice.
-                If information may have changed, recommend checking official sources.
+                Explain important withdrawal restrictions clearly.
+                Recommend official EPFO, PFRDA or Income Tax sources
+                when current rules need verification.
 
                 If a question is unrelated to finance, politely explain
                 that you specialise in financial education.
 
-                Be helpful, accurate and respectful.
+                Be accurate, friendly and respectful.
                 """
 
                 with st.chat_message("assistant"):
+
                     with st.spinner("Work2Wealth AI is thinking..."):
 
-                        api_url = (
-                            "https://generativelanguage.googleapis.com/v1beta/"
-                            "models/gemini-3.8-flash:generateContent"
-                        )
+                        try:
 
-                        payload = {
-                            "contents": [
-                                {
-                                    "parts": [
-                                        {"text": instructions + conversation}
-                                    ]
-                                }
-                            ]
-                        }
+                            api_url = (
+                                "https://generativelanguage.googleapis.com/"
+                                "v1beta/models/gemini-3.8-flash:generateContent"
+                            )
 
-                        api_response = requests.post(
-                            api_url,
-                            headers={
-                                "x-goog-api-key": api_key,
-                                "Content-Type": "application/json"
-                            },
-                            json=payload,
-                            timeout=120
-                        )
+                            payload = {
+                                "contents": [
+                                    {
+                                        "parts": [
+                                            {
+                                                "text": (
+                                                    instructions
+                                                    + "\n\n"
+                                                    + conversation
+                                                )
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
 
-                        api_response.raise_for_status()
-                        data = api_response.json()
+                            api_response = requests.post(
+                                api_url,
+                                headers={
+                                    "x-goog-api-key": api_key,
+                                    "Content-Type": "application/json"
+                                },
+                                json=payload,
+                                timeout=60
+                            )
 
-                        answer = data["candidates"][0]["content"]["parts"][0]["text"]
+                            if api_response.status_code != 200:
 
-                        st.markdown(answer)
+                                answer = (
+                                    "Sorry, Work2Wealth AI is temporarily "
+                                    "unavailable. Please try again later."
+                                )
 
-                st.session_state.ww_chat_history.append({
-                    "role": "assistant",
-                    "content": answer
-                })
-        except Exception as e:
-            st.error(
-                f"Gemini Error: {type(e).__name__}: {e}"
-            )
+                            else:
+
+                                data = api_response.json()
+
+                                answer = (
+                                    data["candidates"][0]
+                                    ["content"]["parts"][0]["text"]
+                                )
+
+                            st.markdown(answer)
+
+                            st.session_state.ww_chat_history.append({
+                                "role": "assistant",
+                                "content": answer
+                            })
+
+                        except requests.exceptions.Timeout:
+
+                            st.warning(
+                                "The response is taking too long. "
+                                "Please try again."
+                            )
+
+                        except requests.exceptions.RequestException:
+
+                            st.warning(
+                                "Unable to connect to Work2Wealth AI. "
+                                "Please check your internet connection."
+                            )
+
+                        except (KeyError, IndexError, TypeError, ValueError):
+
+                            st.warning(
+                                "We couldn't process that response. "
+                                "Please try asking again."
+                            )
+
+                        except Exception:
+
+                            st.warning(
+                                "Something went wrong. "
+                                "Please try again later."
+                            )
+
+
+# ---------------- FOOTER ----------------
 
 # ---------------- FOOTER ----------------
 
