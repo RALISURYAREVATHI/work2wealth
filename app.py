@@ -273,7 +273,7 @@ elif page == "Read My Payslip":
             "not part of your withdrawable EPF balance."
         )
 elif page == "Help Me Decide":
-     age = st.number_input(
+   age = st.number_input(
         "1. What is your age?",
         min_value=18,
         max_value=70,
