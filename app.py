@@ -273,6 +273,20 @@ elif page == "Read My Payslip":
             "not part of your withdrawable EPF balance."
         )
 elif page == "Help Me Decide":
+     age = st.number_input(
+        "1. What is your age?",
+        min_value=18,
+        max_value=70,
+        value=25,
+        step=1
+    )
+
+    salary = st.number_input(
+        "2. What is your monthly Basic Salary + DA (₹)?",
+        min_value=0,
+        value=25000,
+        step=1000
+    )
     employment = st.selectbox(
         "3. What type of employment do you have?",
         [
@@ -323,7 +337,32 @@ elif page == "Help Me Decide":
 
     if st.button("Show My Guidance", use_container_width=True):
 
+        st.subheader("Your money access needs")
 
+        if money_need == "Within 5 years":
+            st.warning(
+                "You may need this money soon. EPF and NPS are "
+                "retirement-focused schemes with withdrawal restrictions. "
+                "Keep separate savings for short-term expenses."
+            )
+        elif money_need == "Within 5–10 years":
+            st.info(
+                "Plan your medium-term expenses separately. Understand "
+                "the withdrawal conditions before making additional "
+                "retirement contributions."
+            )
+        elif money_need == "Mainly after retirement":
+            st.success(
+                "Your goal is long-term retirement savings. Understand "
+                "both EPF and NPS before deciding whether additional "
+                "retirement contributions suit your circumstances."
+            )
+        else:
+            st.info(
+                "First estimate when you may need your savings. "
+                "This will help you understand how much to keep "
+                "available for short-term needs."
+            )
         st.subheader("5. Understand early withdrawals")
 
         st.write(
