@@ -272,42 +272,7 @@ elif page == "Read My Payslip":
             "and applicable EPFO rules. EPS is a pension contribution, "
             "not part of your withdrawable EPF balance."
         )
-
-    else:
-        st.warning("Please enter a salary amount greater than zero.")
-
-# ---------------- HELP ME DECIDE PAGE ----------------
-
 elif page == "Help Me Decide":
-
-    st.title("🤔 Help Me Decide")
-    st.subheader("Understand your EPF and NPS options")
-
-    st.write(
-        "Answer these simple questions to understand which retirement "
-        "benefits may be relevant to your situation."
-    )
-
-    st.info(
-        "This is an educational guide, not personalised investment, "
-        "tax or financial advice."
-    )
-
-    age = st.number_input(
-        "1. What is your age?",
-        min_value=18,
-        max_value=70,
-        value=25,
-        step=1
-    )
-
-    salary = st.number_input(
-        "2. What is your monthly Basic Salary + DA (₹)?",
-        min_value=0,
-        value=25000,
-        step=1000
-    )
-
     employment = st.selectbox(
         "3. What type of employment do you have?",
         [
@@ -346,7 +311,8 @@ elif page == "Help Me Decide":
             "Not sure"
         ]
     )
-job_change = st.radio(
+
+    job_change = st.radio(
         "7. Are you planning to leave or change your job soon?",
         [
             "No",
@@ -354,7 +320,9 @@ job_change = st.radio(
             "Not sure"
         ]
     )
+
     if st.button("Show My Guidance", use_container_width=True):
+
 
         st.subheader("5. Understand early withdrawals")
 
@@ -471,7 +439,7 @@ job_change = st.radio(
             "where you are eligible. It is different from EPF and "
             "has market-linked returns, which are not guaranteed."
         )
-            st.info(
+        st.info(
             "Can you have both EPF and NPS? Yes. Eligible employees "
             "can have EPF through their employment and also contribute "
             "to NPS. They are separate retirement savings schemes. "
@@ -494,127 +462,43 @@ job_change = st.radio(
                 "Ask HR whether your organisation offers employer "
                 "NPS contributions."
             )
-
-                        st.subheader("3. Tax regime considerations")
+        st.subheader("3. Tax considerations")
 
         if tax_regime == "Old tax regime":
             st.write(
-                "Some eligible retirement contributions may qualify "
-                "for deductions under the old tax regime. Check the "
-                "specific conditions and limits."
+                "Under the old tax regime, eligible EPF and NPS "
+                "contributions may qualify for deductions subject "
+                "to applicable limits and conditions."
             )
+
         elif tax_regime == "New tax regime":
             st.write(
                 "The new tax regime has different deduction rules. "
                 "Employer NPS contributions may receive tax treatment "
                 "subject to applicable conditions and limits."
             )
-        else:
-            st.write(
-                "Compare both tax regimes using your complete income "
-                "and eligible deductions before deciding."
-            )
-
-        st.subheader("3. Tax regime considerations")
-
-        if tax_regime == "Old tax regime":
-            st.write(
-                "Under the old tax regime, eligible employee EPF "
-                "contributions can qualify under Section 80C, "
-                "within the combined deduction limit of ₹1.5 lakh."
-            )
-            st.write(
-                "Eligible personal NPS contributions may also qualify "
-                "under Sections 80CCD(1) and 80CCD(1B), subject to "
-                "their limits and conditions. The additional "
-                "80CCD(1B) limit is up to ₹50,000."
-            )
-
-        elif tax_regime == "New tax regime":
-            st.write(
-                "Under the new tax regime, personal EPF and NPS "
-                "contributions generally do not qualify for the "
-                "usual Section 80C and personal NPS deductions."
-            )
-            st.write(
-                "However, eligible employer contributions to NPS "
-                "may qualify for a tax deduction under Section "
-                "80CCD(2), subject to applicable limits."
-            )
 
         else:
             st.write(
-                "Compare both tax regimes using your annual salary, "
-                "eligible deductions and employer NPS contribution. "
-                "The better option depends on your complete tax situation."
+                "Compare both tax regimes using your complete income, "
+                "eligible deductions and employer benefits before "
+                "deciding which regime suits you."
             )
-
-        st.info(
-            "Important: A tax deduction does not automatically mean "
-            "you should invest. Compare your total tax and retirement "
-            "needs before deciding. Tax rules and limits can change."
-        )
-
-        st.subheader("4. When will you need the money?")
-
-        if money_need == "Mainly after retirement":
-            st.write(
-                "You can explore long-term retirement options, "
-                "but understand the withdrawal and exit rules first."
-            )
-        elif money_need == "Within 5 years":
-            st.warning(
-                "Be careful with money that you may need soon. "
-                "EPF and NPS have withdrawal conditions and may not "
-                "be suitable for every short-term financial need."
-            )
-        elif money_need == "Within 5–10 years":
-            st.write(
-                "Consider your expected financial needs and the "
-                "withdrawal restrictions of each retirement scheme."
-            )
-        else:
-            st.write(
-                "First identify your emergency savings and future "
-                "financial needs before evaluating long-term options."
-            )
-
-        st.divider()
-
-        st.success(
-            "Remember: For many eligible private-sector employees, "
-            "EPF is linked to their employment, while NPS may be "
-            "an additional option. They are not necessarily "
-            "either-or choices."
-        )
-
-        st.caption(
-            "Verify current rules with EPFO, PFRDA and the Income Tax "
-            "Department. Your employer's HR/payroll team can clarify "
-            "your specific employment benefits."
-        )
-
-        st.markdown(
-            "[Official EPFO website](https://www.epfindia.gov.in/) "
-            "| [Official PFRDA website](https://www.pfrda.org.in/)"
-        )
-
 # ---------------- EPF PAGE ----------------
-
 
 elif page == "Understanding EPF":
 
     st.title("🏦 Understanding EPF")
-    st.subheader("Your first step towards understanding retirement savings")
 
     st.write("""
-    The Employees' Provident Fund (EPF) is a retirement savings
-    scheme administered by the Employees' Provident Fund
+    The Employees' Provident Fund (EPF) is a retirement
+    savings scheme administered by the Employees' Provident Fund
     Organisation (EPFO), Government of India.
 
     Both eligible employees and employers contribute towards
     the fund according to applicable rules.
     """)
+  
 
     st.divider()
 
